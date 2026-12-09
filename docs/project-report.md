@@ -3,46 +3,27 @@
 A machine that embosses typed text onto paper in Braille. Team: Faruk Sijerčić, Irma
 Galijašević and Aysa Nil.
 
-This report brings together, in English, the four documents written for the course: the project
-specification, the implementation report, the user guide and the signal overview. The software
-sections describe the code as it is in this repository.
+This report covers what the machine is for, how it is built, how the software drives it, and how
+to use it.
+
+![The Braille printer with a sheet of paper loaded](images/machine.jpg)
 
 A video of the machine printing: [demonstration on YouTube](https://youtu.be/Feju8roK_-w).
 
 ## 1. Goal
 
-The aim was to design and build a small CNC machine that takes ordinary Latin text and punches it
-into paper as Braille, using a suitable needle. It was meant as an aid for blind and partially
-sighted people: a quick way to get any text in Braille.
+The goal was a small CNC machine that takes ordinary Latin text and punches it into paper as
+Braille with a needle. It is meant as an aid for blind and partially sighted people: a quick way
+to get any text in Braille.
 
-The machine is a working model built from plywood. It is controlled by a Raspberry Pi, which turns
-the text it is given into Braille dots and drives the motors that place them.
+## 2. Design
 
-## 2. Specification and what was built
-
-The specification set out these functions:
-
-1. **A wooden model:** a plywood frame, chosen for both function and appearance.
-2. **Text entry and transfer:** the user types words or sentences on a computer or phone, and the
-   text is sent to the machine over MQTT.
-3. **Braille embossing:** a needle punches the text into paper or another suitable material.
-4. **Motion control:** stepper motors move the needle precisely along three axes (X, Y and Z). An
-   alternative design replaces the third axis with a solenoid.
-
-It also listed some optional extras: adjustable embossing depth, and an LCD for a simple user
-interface and for following the machine's work.
-
-The planned hardware was a Raspberry Pi 3 B+ as the controller, three stepper motors with three
-drivers, the wooden frame and the needle. The planned software was a control program on the Pi
-that turns text into stepper commands, with MQTT for wireless transfer of the text.
-
-**What was built** follows the alternative design:
-
-- Two stepper axes move the needle and the paper.
-- A solenoid, switched by a relay, does the punching.
-- Text is typed into a window on the Raspberry Pi itself.
-
-MQTT, the LCD and adjustable depth were not built.
+- **Frame:** a working model built from plywood.
+- **Motion:** two stepper-driven axes. The x-axis moves the carriage that holds the needle across
+  the sheet, and the y-axis feeds the paper.
+- **Embossing:** a push solenoid, switched through a relay, drives the needle into the paper.
+- **Control:** a Raspberry Pi 3 B+ runs the software. The user types the text into a window on
+  the Pi, and the Pi turns it into Braille dots and drives the motors and the solenoid.
 
 ## 3. Hardware
 
@@ -89,6 +70,8 @@ along one axis.
 The solenoid punches the dots into the paper, and it is switched through a relay. When the printer
 needs to punch a dot, the computer signals the relay to let current through the solenoid. When
 current flows through the solenoid, its needle strikes the paper and leaves a dot.
+
+![The needle punching a dot](images/needle.jpg)
 
 ### 4.3 Signals
 
@@ -180,6 +163,12 @@ row. When the whole text has been punched, the y-axis also returns to its start.
 
 The step counts and timings were calibrated on the machine. They are all in
 [`config.py`](../braille_printer/config.py).
+
+### 5.5 The result
+
+![A printed line of Braille, seen from above](images/result-top.jpg)
+
+![The embossed dots, at an angle](images/result-angle.jpg)
 
 ## 6. User guide
 

@@ -7,13 +7,26 @@ at a time.
 We built it as a team project for a university course in 2024. The machine is
 a plywood frame with two lead-screw axes made from stepper motors, plus a relay-switched solenoid.
 
-**[▶ Watch the demonstration on YouTube](https://youtu.be/Feju8roK_-w)**
+![The Braille printer with a sheet of paper loaded](docs/images/machine.jpg)
+
+**[▶ Watch it print on YouTube](https://youtu.be/Feju8roK_-w)**
 
 [![Braille Printer demonstration](https://img.youtube.com/vi/Feju8roK_-w/hqdefault.jpg)](https://youtu.be/Feju8roK_-w)
 
-![Wiring diagram](docs/images/schematic.png)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/needle.jpg" alt="The needle punching a dot"></td>
+    <td width="50%"><img src="docs/images/result-angle.jpg" alt="Embossed dots seen at an angle"></td>
+  </tr>
+  <tr>
+    <td align="center">The needle punching a dot</td>
+    <td align="center">The embossed dots, at an angle</td>
+  </tr>
+</table>
 
-The full write-up (goal, specification, mechanics, software and user guide) is in
+![A printed line of Braille, seen from above](docs/images/result-top.jpg)
+
+The full write-up (design, mechanics, software and user guide) is in
 [`docs/project-report.md`](docs/project-report.md).
 
 ## How it works
@@ -56,6 +69,8 @@ GPIO wiring (BCM numbering): x-axis driver inputs on 6, 13, 19 and 26, y-axis on
 and 21, and the solenoid relay on 18. The Fritzing project is
 [`hardware/BraillePrinterScheme.fzz`](hardware/BraillePrinterScheme.fzz).
 
+![Wiring diagram](docs/images/schematic.png)
+
 ## Running it
 
 On the Raspberry Pi (Python 3.7 or newer):
@@ -88,10 +103,10 @@ pip install pytest
 python -m pytest
 ```
 
-`tests/test_matches_original.py` checks the refactored code against the code that ran on the
-real machine. It records every GPIO call and every pause while printing sample texts, and the
-sequence must be identical to the one the original code produced. That original code is the
-first commit in this repository.
+The tests run on any computer, without the hardware. `tests/test_motion_sequence.py` records
+every GPIO call and every pause while printing sample texts. It compares them with the sequence
+the machine was calibrated with, so any change to how the machine moves shows up as a failing
+test.
 
 ## Project layout
 
@@ -107,32 +122,19 @@ braille_printer/
   __main__.py    command line
 tests/
 hardware/        Fritzing wiring diagram (.fzz and .pdf)
-docs/            project report (specification, design, user guide) and images
+docs/            project report (design, mechanics, user guide) and photos
 packaging/       desktop launcher and icon
 ```
 
-## Limitations
+## Supported text
 
-- **Grade 1 Braille only:** the letters a–z, digits, and the characters `, . ? ! '`. There are no
-  contractions and no letters with diacritics (č, ć, š, đ, ž).
-- A number sign is placed before **every** digit, not once per number as standard Braille does.
-  This matches what the machine printed.
-- One page per print, and positioning is open-loop. If the motor skips steps, the axis loses its
-  place until it is restarted from a known position.
-
-## Changes since the course version
-
-The first commit is the code as it was submitted. The refactor keeps the machine's movements
-exactly the same, and changes this:
-
-- The code is a Python package with all calibration values in one config module. Text layout,
-  hardware and GUI are separate modules.
-- Text that can't be printed is refused up front with a message in the window. Before, an
-  unsupported character or a word that was too long crashed the print thread halfway and left
-  the window disabled for good. A text that was too long silently did nothing.
-- A word exactly one line long no longer adds a blank line before it.
-- The window is only updated from Tk's own thread.
-- A `--simulate` mode runs without the machine, and tests cover the behaviour.
+- Uncontracted (grade 1) Braille: the letters a–z, the digits 0–9, and `, . ? ! '`. Capital
+  letters get a capital sign.
+- Every digit gets its own number sign, so `42` is printed as ⠼⠙⠼⠃.
+- Up to 32 characters per line and 25 lines per page, one page per print. The window explains
+  when a text doesn't fit or uses characters outside this set.
+- Positioning is open-loop (no end-stop switches). Each print starts and ends with the carriage
+  and the paper feed in their starting position.
 
 ## Team
 
