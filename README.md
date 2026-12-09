@@ -119,8 +119,6 @@ packaging/       desktop launcher and icon
   This matches what the machine printed.
 - One page per print, and positioning is open-loop. If the motor skips steps, the axis loses its
   place until it is restarted from a known position.
-- The original specification also planned MQTT input from a phone, an LCD and a third stepper
-  axis. The finished machine uses the window on the Pi and a solenoid in place of the third axis.
 
 ## Changes since the course version
 
