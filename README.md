@@ -9,6 +9,9 @@ a plywood frame with two lead-screw axes made from stepper motors, plus a relay-
 
 ![Wiring diagram](docs/images/schematic.png)
 
+The full write-up (goal, specification, mechanics, software and user guide) is in
+[`docs/project-report.md`](docs/project-report.md).
+
 ## How it works
 
 ```
@@ -100,7 +103,7 @@ braille_printer/
   __main__.py    command line
 tests/
 hardware/        Fritzing wiring diagram (.fzz and .pdf)
-docs/original/   the course documents, in Bosnian: specification, implementation, user guide
+docs/            project report (specification, design, user guide) and images
 packaging/       desktop launcher and icon
 ```
 
