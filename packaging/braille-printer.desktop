@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Braille Printer
+Comment=Emboss text in Braille
+# Change both paths if the repository isn't cloned to /home/pi/braille-printer.
+Path=/home/pi/braille-printer
+Exec=python3 -m braille_printer
+Icon=/home/pi/braille-printer/packaging/braille-printer.ico
+Terminal=false
+Type=Application

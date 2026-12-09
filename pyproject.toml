@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braille-printer"
+version = "1.0.0"
+description = "Software for a Raspberry Pi Braille embosser built from two stepper axes and a solenoid"
+readme = "README.md"
+requires-python = ">=3.7"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+pi = ["RPi.GPIO"]
+dev = ["pytest"]
+
+[project.scripts]
+braille-printer = "braille_printer.__main__:main"
+
+[tool.setuptools]
+packages = ["braille_printer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
