@@ -7,6 +7,10 @@ at a time.
 We built it as a team project for a university course in 2024. The machine is
 a plywood frame with two lead-screw axes made from stepper motors, plus a relay-switched solenoid.
 
+**[▶ Watch the demonstration on YouTube](https://youtu.be/Feju8roK_-w)**
+
+[![Braille Printer demonstration](https://img.youtube.com/vi/Feju8roK_-w/hqdefault.jpg)](https://youtu.be/Feju8roK_-w)
+
 ![Wiring diagram](docs/images/schematic.png)
 
 The full write-up (goal, specification, mechanics, software and user guide) is in

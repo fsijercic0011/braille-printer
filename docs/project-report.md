@@ -7,6 +7,8 @@ This report brings together, in English, the four documents written for the cour
 specification, the implementation report, the user guide and the signal overview. The software
 sections describe the code as it is in this repository.
 
+A video of the machine printing: [demonstration on YouTube](https://youtu.be/Feju8roK_-w).
+
 ## 1. Goal
 
 The aim was to design and build a small CNC machine that takes ordinary Latin text and punches it
